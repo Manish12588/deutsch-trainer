@@ -23,6 +23,7 @@ Created by **Manish Kumar** · [LinkedIn](https://www.linkedin.com/in/manish-kum
 - **Prüfung** (inside the Test tab, next to the vocabulary tests) – course-style "richtig oder falsch?" tests: read a sentence, pick the correct version or "Richtig so". a bank of 150 sentences, 15 random ones per test. Sentences you have not seen come first (tracked per sentence, shown as "Seen 45 / 150"), and a new round starts when all are seen. No feedback until the end, pass mark 80 %. First test: mögen & Lebensmittel
 - **Sprechen** (third switch in the Test tab) – build German sentences by tapping word tiles. One bank of 222 sentences (everyday phrases, daily life, A1 verbs, food and mögen), 15 random per round. Sentences you have not seen come first (shown as "Seen 45 / 222"), a new round starts when all are seen. The tiles also contain wrong verb forms and wrong articles (kommt / kommen / komme, ein / eine / einen), so you must choose. Pass mark 80 %, Quit button. A **Phrasebook** tab lists the everyday phrases in collapsible groups with 🔊
 - **New / Seen before tag** on every question card (grammar topics, Prüfung, Sprechen). In the first round everything is "New". When all questions have been seen and a new round starts, repeats are tagged "↻ Seen before". The round number is shown next to the seen counter, and the seen list is saved as soon as a round starts
+- **All pronouns for every verb** (Learn tab, list view): each verb card shows ich / du / er, and a ▾ button expands the full table (ich, du, er / sie / es, wir, ihr, sie / Sie). wir and sie / Sie are the infinitive, ihr is derived from the stem (arbeitet, sprecht, seid, fangt an)
 - **Progress** – XP, levels, streak, badges, per-day results, export/import of your progress
 - **Accounts** – email + password, email verification, password reset by email
 - **Admin view** – registered users and everyone's progress (admin only), CSV export
@@ -56,6 +57,7 @@ js/state.js             app state, helpers, quiz logic, XP/streak
 js/auth.js              login, register, password reset, saving progress
 js/mogen.js             88 questions + topic screen: mögen & Lebensmittel (6 categories + mixed)
 js/sprechen.js          Sprechen: 222-sentence tile builder with seen tracking, phrasebook
+js/conjugation.js      Verb forms for wir / ihr / sie (derived), expandable in the Learn list
 js/pruefung-mogen.js    Prüfung bank: 150 sentences for mögen (20 by hand + 130 built by rules)
 js/pruefung.js          Prüfung tests (richtig oder falsch) and the Test tab switch Vocabulary | Prüfung
 js/views.js             all screens (Learn, Test, Progress, Admin)

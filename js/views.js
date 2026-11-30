@@ -88,7 +88,8 @@ function viewList(d){
   let h = `<h2>Verbs</h2>`;
   d.verbs.forEach(v => {
     h += `<div class="glass wcard"><div><b>${esc(v.de)}</b> <span class="muted">– ${esc(v.en)}</span>
-      <div>ich ${esc(v.ich)} · du ${esc(v.du)} · er ${esc(v.er)}</div><div class="ex">${esc(v.ex)}</div></div>${sayBtn(v.de + ". " + v.ex)}</div>`;
+      <div>ich ${esc(v.ich)} · du ${esc(v.du)} · er ${esc(v.er)}</div>${conjBox(v)}<div class="ex">${esc(v.ex)}</div></div>
+      <div class="wbtns">${sayBtn(v.de + ". " + v.ex)}${conjBtn(v)}</div></div>`;
   });
   h += `<h2>Nouns</h2>`;
   d.nouns.forEach(n => {
