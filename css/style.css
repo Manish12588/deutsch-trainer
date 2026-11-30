@@ -162,3 +162,6 @@ label{display:block;margin:12px 0 6px;font-size:13px;color:var(--muted)}
 
 .seenb{display:inline-block;font-size:12px;letter-spacing:.3px;padding:3px 10px;border-radius:999px;margin:0 0 8px;border:1px solid var(--line);color:var(--accent)}
 .seenb.old{color:var(--muted)}
+.wbtns{display:flex;flex-direction:column;gap:8px;flex:none}
+.conj{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:8px 0 4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);font-size:15px}
+.conj[hidden]{display:none}.conj span{color:var(--muted)}
