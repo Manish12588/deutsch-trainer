@@ -2,6 +2,33 @@
    3. STATE + HELPERS
    =================================================================== */
 const fresh = () => ({ learned:{}, tests:{}, misses:[], xp:0, days:{} });
+
+/* Merge two copies of the progress (cloud + this device) without losing anything.
+   Used when another tab or device saved in between. Rule: keep the better / larger / union of both. */
+function mergeProgress(a, b){
+  a = a || {}; b = b || {};
+  const out = { ...a, ...b };
+  out.learned = { ...(a.learned || {}) };
+  Object.keys(b.learned || {}).forEach(k => { if (b.learned[k]) out.learned[k] = true; });
+  out.tests = { ...(a.tests || {}) };
+  Object.keys(b.tests || {}).forEach(k => {
+    const x = out.tests[k], y = b.tests[k];
+    out.tests[k] = !x ? y : { ...x, ...y, attempts:Math.max(x.attempts || 0, y.attempts || 0), best:Math.max(x.best || 0, y.best || 0), passed:!!(x.passed || y.passed) };
+  });
+  out.misses = [...new Set([...(a.misses || []), ...(b.misses || [])])];
+  out.xp = Math.max(a.xp || 0, b.xp || 0);
+  out.days = { ...(a.days || {}), ...(b.days || {}) };
+  const ga = a.grammar || {}, gb = b.grammar || {}, g = {};
+  new Set([...Object.keys(ga), ...Object.keys(gb)]).forEach(k => {
+    const x = ga[k], y = gb[k];
+    if (!x || !y){ g[k] = y || x; return; }
+    const better = (y.bestTotal && (!x.bestTotal || y.best / y.bestTotal >= x.best / x.bestTotal)) ? y : x;
+    g[k] = { ...x, ...y, attempts:Math.max(x.attempts || 0, y.attempts || 0), best:better.best || 0, bestTotal:better.bestTotal || 0,
+             seen:[...new Set([...(x.seen || []), ...(y.seen || [])])], rounds:Math.max(x.rounds || 1, y.rounds || 1) };
+  });
+  out.grammar = g;
+  return out;
+}
 let me = null, S = null, authMode = "login", pendingName = "", docExists = false;
 let ui = { tab:"learn", learnIdx:null, learnMode:"list", deck:null, deckDay:null, cardI:0, checkIdx:null };
 let quiz = null;

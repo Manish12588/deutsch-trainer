@@ -61,8 +61,8 @@ async function onUser(u){
 }
 async function loadProgress(){
   const ref = FB.F.doc(FB.db, "users", me.uid), snap = await FB.F.getDoc(ref);
-  if (snap.exists()){ docExists = true; const d = snap.data(); S = Object.assign(fresh(), d.data || {}); }
-  else { docExists = false; S = fresh(); await saveNow(); }
+  if (snap.exists()){ docExists = true; const d = snap.data(); baseRev = d.rev || 0; S = Object.assign(fresh(), d.data || {}); }
+  else { docExists = false; baseRev = 0; S = fresh(); await saveNow(); }
 }
 function retryLoad(){ authReady = false; render(); onUser(FB.auth.currentUser); }
 
@@ -70,16 +70,23 @@ function summary(s){
   const passed = DAYS.filter(d => s.tests[d.day] && s.tests[d.day].passed).length;
   return { passedDays:passed, passedWords:passed * 10, xp:s.xp, streak:streakFrom(s.days), learnedDays:DAYS.filter(d => s.learned[d.day]).length };
 }
-let saveT = null;
+let saveT = null, baseRev = 0;      // baseRev: the cloud version this tab last loaded or saved
 function save(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 500); }
 async function saveNow(){
   clearTimeout(saveT);
   if (!me || !S || !FB) return;
   const ref = FB.F.doc(FB.db, "users", me.uid);
-  const base = { name:dispName(), email:me.email, lastActive:FB.F.serverTimestamp(), summary:summary(S), data:S };
   try {
+    let merged = false;
+    if (docExists){                                   // did another tab or device save since we loaded? then merge instead of overwriting
+      const snap = await FB.F.getDoc(ref), cloud = snap.exists() ? snap.data() : null;
+      if (cloud && (cloud.rev || 0) !== baseRev){ S = mergeProgress(cloud.data, S); baseRev = cloud.rev || 0; merged = true; }
+    }
+    const base = { name:dispName(), email:me.email, lastActive:FB.F.serverTimestamp(), summary:summary(S), data:S, rev:baseRev + 1 };
     if (!docExists){ await FB.F.setDoc(ref, { ...base, createdAt:FB.F.serverTimestamp() }); docExists = true; }
     else await FB.F.updateDoc(ref, base);
+    baseRev = base.rev;
+    if (merged){ toast("Progress from another tab or device was merged."); render(); }
   } catch(e){ toast("Couldn't save your progress – check your connection."); }
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); });
