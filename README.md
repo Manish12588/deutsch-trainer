@@ -20,6 +20,7 @@ Created by **Manish Kumar** · [LinkedIn](https://www.linkedin.com/in/manish-kum
 - **Grammar** – possessive articles (mein, dein, sein…) with 350 practice sentences in two sets: *Owner given* (200) and *In context* (150, e.g. "Peter hat einen Hund. Das ist ___ Hund."), or both mixed. Choose 10 / 15 / 20 random questions per test, unseen sentences first, explanation for every wrong answer
 - **Nominative vs Accusative** – der → den, ein → einen, with a "How it works" card and 150 practice sentences (definite 90, indefinite 60, or mixed)
 - **mögen & Lebensmittel** – conjugation (mag / magst / mögen / mögt), article or no article, Was or Wen, nicht or kein, word order in statements and questions, gern vs mögen with essen / trinken. 88 hand-written questions in 6 categories plus a mixed set
+- **Wo? Wohin?** – stay or go? zu Hause / nach Hause, in / nach with cities and countries, bei / zu with people, in den / im / ins with buildings, auf dem / auf den with events, fixed pairs (zur Arbeit, in den Urlaub, zum Bahnhof). A pattern list with an "I am AT / I am GOING" switch, then 64 hand-written questions in 5 categories plus a mixed set, with New / Seen before tags
 - **Prüfung** (inside the Test tab, next to the vocabulary tests) – course-style "richtig oder falsch?" tests: read a sentence, pick the correct version or "Richtig so". a bank of 150 sentences, 15 random ones per test. Sentences you have not seen come first (tracked per sentence, shown as "Seen 45 / 150"), and a new round starts when all are seen. No feedback until the end, pass mark 80 %. First test: mögen & Lebensmittel
 - **Sprechen** (third switch in the Test tab) – build German sentences by tapping word tiles. One bank of 222 sentences (everyday phrases, daily life, A1 verbs, food and mögen), 15 random per round. Sentences you have not seen come first (shown as "Seen 45 / 222"), a new round starts when all are seen. The tiles also contain wrong verb forms and wrong articles (kommt / kommen / komme, ein / eine / einen), so you must choose. Pass mark 80 %, Quit button. A **Phrasebook** tab lists the everyday phrases in collapsible groups with 🔊
 - **New / Seen before tag** on every question card (grammar topics, Prüfung, Sprechen). In the first round everything is "New". When all questions have been seen and a new round starts, repeats are tagged "↻ Seen before". The round number is shown next to the seen counter, and the seen list is saved as soon as a round starts
@@ -57,6 +58,7 @@ js/firebase-config.js   Firebase keys, admin email, Firebase loader
 js/state.js             app state, helpers, quiz logic, XP/streak
 js/auth.js              login, register, password reset, saving progress
 js/mogen.js             88 questions + topic screen: mögen & Lebensmittel (6 categories + mixed)
+js/wowohin.js           64 questions + topic screen: Wo? Wohin? (5 categories + mixed)
 js/sprechen.js          Sprechen: 222-sentence tile builder with seen tracking, phrasebook
 js/conjugation.js      Verb forms for wir / ihr / sie (derived), expandable in the Learn list
 js/pruefung-mogen.js    Prüfung bank: 150 sentences for mögen (20 by hand + 130 built by rules)
