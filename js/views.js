@@ -175,7 +175,7 @@ function startQuiz(mode){
 
 function viewQuiz(){
   if (quiz.done) return viewResult();
-  const q = quiz.qs[quiz.i], title = { test:`Day ${quiz.day} test`, meanings:"Meanings", plurals:"Plurals", review:"Review mix", poss:"Possessives · " + (quiz.setLabel || ""), case:"Cases · " + (quiz.setLabel || ""), mogen:"mögen · " + (quiz.setLabel || ""), pruef:"Prüfung · " + (quiz.setLabel || "") }[quiz.mode];
+  const q = quiz.qs[quiz.i], title = { test:`Day ${quiz.day} test`, meanings:"Meanings", plurals:"Plurals", review:"Review mix", poss:"Possessives · " + (quiz.setLabel || ""), case:"Cases · " + (quiz.setLabel || ""), mogen:"mögen · " + (quiz.setLabel || ""), wow:"Wo? Wohin? · " + (quiz.setLabel || ""), pruef:"Prüfung · " + (quiz.setLabel || "") }[quiz.mode];
   let h = `<div class="muted" style="display:flex;justify-content:space-between"><span>${title}</span><span>${quiz.i+1} / ${quiz.qs.length}</span></div>
     <div class="bar"><div style="width:${quiz.i / quiz.qs.length * 100}%"></div></div>
     <div class="glass q">${q.old === undefined ? "" : `<div class="seenb ${q.old ? "old" : ""}">${q.old ? "↻ Seen before" : "● New"}</div>`}<div class="big">${q.prompt}</div>${q.hint ? `<div class="muted">${esc(q.hint)}</div>` : ""}`;
@@ -236,6 +236,11 @@ function finishQuiz(){
     if (!p.bestTotal || quiz.score / quiz.qs.length >= p.best / p.bestTotal){ p.best = quiz.score; p.bestTotal = quiz.qs.length; }
     if (quiz.passed) S.xp += 20;
   }
+  if (quiz.mode === "wow"){
+    const p = (S.grammar["wo_" + quiz.set] = S.grammar["wo_" + quiz.set] || { attempts:0, best:0, bestTotal:0, seen:[] }); p.attempts++;
+    if (!p.bestTotal || quiz.score / quiz.qs.length >= p.best / p.bestTotal){ p.best = quiz.score; p.bestTotal = quiz.qs.length; }
+    if (quiz.passed) S.xp += 20;
+  }
   S.days[localDate()] = true; save();
 }
 function viewResult(){
@@ -247,13 +252,13 @@ function viewResult(){
   else if (quiz.mode === "pruef") msg = quiz.passed
     ? `<div class="fb ok">Bestanden! ✓ ${quiz.score}/${total} correct (pass mark ${quiz.need}). +30 XP</div>`
     : `<div class="fb bad">Nicht bestanden. You need ${quiz.need}/${total}. Read the explanations below and try again.</div>`;
-  else if (quiz.mode === "poss" || quiz.mode === "case" || quiz.mode === "mogen") msg = quiz.passed
+  else if (quiz.mode === "poss" || quiz.mode === "case" || quiz.mode === "mogen" || quiz.mode === "wow") msg = quiz.passed
     ? `<div class="fb ok">Stark! ✓ You reached the pass mark (${quiz.need}/${total}). +20 XP</div>`
     : `<div class="fb bad">Need ${quiz.need}/${total} to pass. Check the explanations below and try a new set.</div>`;
   else msg = `<div class="muted">Practice only – your day progress is unchanged.</div>`;
   let h = `<div class="glass pad center"><div style="display:flex;justify-content:center">${ring(pct, 150, quiz.score + "/" + total, "correct")}</div>${msg}`;
   if (quiz.wrong.length) h += `<h2>Review these</h2><div style="text-align:left">${quiz.wrong.map(q => `<div style="margin:6px 0">• ${esc(q.explain)}</div>`).join("")}</div>`;
-  h += `<div class="row" style="justify-content:center"><button class="btn" onclick="${quiz.mode === "poss" ? "startPoss(" + quiz.qs.length + ",'" + quiz.set + "')" : quiz.mode === "case" ? "startCase(" + quiz.qs.length + ",'" + quiz.set + "')" : quiz.mode === "mogen" ? "startMogen(" + quiz.qs.length + ",'" + quiz.set + "')" : quiz.mode === "pruef" ? "startPruef('" + quiz.set + "')" : "startQuiz('" + quiz.mode + "')"}">${quiz.mode === "poss" || quiz.mode === "case" || quiz.mode === "mogen" || quiz.mode === "pruef" ? "New random set" : "Try again"}</button>
+  h += `<div class="row" style="justify-content:center"><button class="btn" onclick="${quiz.mode === "poss" ? "startPoss(" + quiz.qs.length + ",'" + quiz.set + "')" : quiz.mode === "case" ? "startCase(" + quiz.qs.length + ",'" + quiz.set + "')" : quiz.mode === "mogen" ? "startMogen(" + quiz.qs.length + ",'" + quiz.set + "')" : quiz.mode === "wow" ? "startWow(" + quiz.qs.length + ",'" + quiz.set + "')" : quiz.mode === "pruef" ? "startPruef('" + quiz.set + "')" : "startQuiz('" + quiz.mode + "')"}">${quiz.mode === "poss" || quiz.mode === "case" || quiz.mode === "mogen" || quiz.mode === "wow" || quiz.mode === "pruef" ? "New random set" : "Try again"}</button>
     ${quiz.mode === "test" && quiz.passed && quiz.day < 30 ? `<button class="btn alt" onclick="ui.learnIdx=${quiz.day};ui.deck=null;ui.learnMode='list';setTab('learn')">Learn Day ${quiz.day+1} →</button>` : ""}
     <button class="btn alt" onclick="quiz=null;render()">Back</button></div></div>`;
   return h;
@@ -435,7 +440,8 @@ function viewCaseTopic(){
 const GRAMMAR_TOPICS = [
   { id:"poss", title:"Possessive articles", sub:"mein, dein, sein…", view:viewPossTopic },
   { id:"case", title:"Nominative vs Accusative", sub:"der → den, ein → einen", view:viewCaseTopic },
-  { id:"mogen", title:"mögen & Lebensmittel", sub:"mag, kein / nicht, Was / Wen", view:viewMogenTopic }
+  { id:"mogen", title:"mögen & Lebensmittel", sub:"mag, kein / nicht, Was / Wen", view:viewMogenTopic },
+  { id:"wow", title:"Wo? Wohin?", sub:"zu Hause, nach Hause, in, auf, bei, zu", view:viewWowTopic }
 ];
 function viewGrammar(){
   const cur = GRAMMAR_TOPICS.find(x => x.id === ui.gtopic) || GRAMMAR_TOPICS[0];
